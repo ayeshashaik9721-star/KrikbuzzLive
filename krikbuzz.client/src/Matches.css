@@ -1,0 +1,337 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.matches-page {
+    min-height: 100vh;
+    background: #f5f7fb;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172942;
+}
+
+/* Navbar */
+.matches-navbar {
+    height: 80px;
+    padding: 0 8%;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.matches-brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+    .matches-brand span {
+        color: #e85d25;
+    }
+
+.matches-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .matches-actions button {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 11px 16px;
+        border: 1px solid #e5e9f0;
+        border-radius: 7px;
+        background: white;
+        color: #526176;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .matches-actions button:hover {
+            border-color: #e85d25;
+            color: #e85d25;
+        }
+
+/* Main Container */
+.matches-container {
+    width: 84%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 55px 0;
+}
+
+/* Heading */
+.matches-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+    .matches-heading > div:first-child > span {
+        color: #e85d25;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .matches-heading h1 {
+        margin: 12px 0;
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .matches-heading p {
+        color: #8994a3;
+        font-size: 14px;
+    }
+
+.matches-heading-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0e8;
+    color: #e85d25;
+    border-radius: 16px;
+}
+
+/* Statistics */
+.matches-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 45px;
+}
+
+.matches-stat-card {
+    padding: 25px;
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+}
+
+    .matches-stat-card span {
+        color: #8994a3;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .matches-stat-card h2 {
+        margin-top: 12px;
+        font-size: 32px;
+    }
+
+/* Section Title */
+.matches-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+    .matches-section-title h2 {
+        font-size: 21px;
+    }
+
+    .matches-section-title span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #8994a3;
+        font-size: 12px;
+    }
+
+/* Match Cards */
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.match-card {
+    padding: 25px;
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+    .match-card:hover {
+        transform: translateY(-5px);
+        border-color: #f0a080;
+    }
+
+.match-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+    .match-card-header > span:first-child {
+        color: #8994a3;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+.match-status {
+    padding: 7px 11px;
+    background: #e9f5ed;
+    color: #25834a;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0;
+}
+
+.match-team {
+    flex: 1;
+    text-align: center;
+}
+
+.team-icon {
+    margin-bottom: 10px;
+    font-size: 27px;
+}
+
+.match-team h3 {
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.match-team strong {
+    font-size: 24px;
+}
+
+.match-vs {
+    padding: 0 12px;
+    color: #a0a9b5;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.match-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f4;
+}
+
+    .match-card-footer span {
+        color: #8994a3;
+        font-size: 12px;
+    }
+
+    .match-card-footer button {
+        border: none;
+        background: transparent;
+        color: #e85d25;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+        .match-card-footer button:hover {
+            color: #c94b1c;
+        }
+
+/* Messages */
+.matches-message {
+    padding: 45px 20px;
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    text-align: center;
+    color: #8994a3;
+}
+
+.matches-error {
+    color: #d33d35;
+    background: #fff0ef;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .matches-container {
+        width: 90%;
+    }
+
+    .matches-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .matches-navbar {
+        height: auto;
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .matches-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+        .matches-actions button {
+            padding: 9px 11px;
+            font-size: 11px;
+        }
+
+    .matches-container {
+        width: 92%;
+        padding: 35px 0;
+    }
+
+    .matches-heading h1 {
+        font-size: 28px;
+    }
+
+    .matches-heading-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .matches-stats {
+        gap: 12px;
+    }
+
+    .matches-stat-card {
+        padding: 18px;
+    }
+
+        .matches-stat-card h2 {
+            font-size: 26px;
+        }
+
+    .match-card {
+        padding: 18px;
+    }
+
+    .match-team h3 {
+        font-size: 14px;
+    }
+
+    .match-team strong {
+        font-size: 19px;
+    }
+}

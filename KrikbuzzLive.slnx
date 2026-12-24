@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Krikbuzz.API/Krikbuzz.API.csproj" />
+  <Project Path="Krikbuzz.Client/krikbuzz.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
