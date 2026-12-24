@@ -12,6 +12,10 @@ import {
 
 import './Auth.css';
 
+const API_BASE_URL = (
+    import.meta.env.VITE_API_URL || 'https://localhost:7222'
+).replace(/\/$/, '');
+
 function Signup() {
     const navigate = useNavigate();
 
@@ -44,7 +48,7 @@ function Signup() {
 
         try {
             const response = await axios.post(
-                'https://localhost:7222/api/Auth/signup',
+                `${API_BASE_URL}/api/Auth/signup`,
                 {
                     username: username.trim(),
                     email: email.trim(),

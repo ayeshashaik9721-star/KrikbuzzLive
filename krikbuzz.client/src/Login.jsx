@@ -5,6 +5,10 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Trophy, Mail, Lock, ArrowLeft } from 'lucide-react';
 import './Auth.css';
 
+const API_BASE_URL = (
+    import.meta.env.VITE_API_URL || 'https://localhost:7222'
+).replace(/\/$/, '');
+
 function Login() {
     const navigate = useNavigate();
 
@@ -21,7 +25,7 @@ function Login() {
 
         try {
             const response = await axios.post(
-                'https://localhost:7222/api/Auth/login',
+                `${API_BASE_URL}/api/Auth/login`,
                 {
                     email: email.trim(),
                     password: password

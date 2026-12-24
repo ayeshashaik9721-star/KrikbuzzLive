@@ -12,8 +12,15 @@ import {
 } from 'lucide-react';
 import './Matches.css';
 
-const API_URL = 'https://localhost:7222/api/matches';
-const WS_URL = 'wss://localhost:7222/ws';
+const API_BASE_URL = (
+    import.meta.env.VITE_API_URL || 'https://localhost:7222'
+).replace(/\/$/, '');
+
+const API_URL = `${API_BASE_URL}/api/matches`;
+
+const WS_URL = (
+    import.meta.env.VITE_WS_URL || 'wss://localhost:7222/ws'
+).replace(/\/$/, '');
 
 function Matches() {
     const navigate = useNavigate();
@@ -24,7 +31,6 @@ function Matches() {
 
     const matchesRef = useRef(matches);
 
-    // Keep the latest match data available to WebSocket callbacks.
     matchesRef.current = matches;
 
     const fetchMatches = async () => {
@@ -67,7 +73,6 @@ function Matches() {
         fetchMatches();
     }, []);
 
-    // Connect to the WebSocket for every live match.
     useEffect(() => {
         if (loading || matchesRef.current.length === 0) {
             return;
@@ -86,8 +91,6 @@ function Matches() {
 
                 if (!token || cancelled) return;
 
-                // Load existing balls so replayed messages
-                // do not get added to the score twice.
                 const response = await axios.get(
                     `${API_URL}/${matchId}/balls`,
                     {
@@ -132,9 +135,6 @@ function Matches() {
                         try {
                             const message = JSON.parse(event.data);
 
-                            // Support both current backend formats:
-                            // { type: "ball", data: {...} }
-                            // and a directly serialized Ball object.
                             if (
                                 message.type &&
                                 message.type !== 'ball'
@@ -155,7 +155,6 @@ function Matches() {
 
                             const ballKey = `${innings}-${sequence}`;
 
-                            // Prevent duplicate replay/live messages.
                             if (seenBalls.has(ballKey)) return;
 
                             seenBalls.add(ballKey);

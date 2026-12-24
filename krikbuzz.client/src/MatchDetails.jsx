@@ -8,8 +8,15 @@ import {
 } from 'lucide-react';
 import './MatchDetails.css';
 
-const API_URL = 'https://localhost:7222/api/matches';
-const WS_URL = 'wss://localhost:7222/ws';
+const API_BASE_URL = (
+    import.meta.env.VITE_API_URL || 'https://localhost:7222'
+).replace(/\/$/, '');
+
+const API_URL = `${API_BASE_URL}/api/matches`;
+
+const WS_URL = (
+    import.meta.env.VITE_WS_URL || 'wss://localhost:7222/ws'
+).replace(/\/$/, '');
 
 function MatchDetails() {
     const { id } = useParams();
